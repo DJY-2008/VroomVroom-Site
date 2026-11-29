@@ -131,6 +131,7 @@ img { display: block; max-width: 100%; }
 .sort-label { color: var(--muted); font-size: 10px; }
 .sort-select { background: var(--panel); border: 1px solid var(--border); color: var(--text); padding: 9px 11px; border-radius: 7px; outline: 0; font-size: 11px; }
 .catalog-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.catalog-stock { margin: 7px 0 0; color: #b6b6c2; font-size: 10px; letter-spacing: .2px; }
 .car-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); min-width: 0; transition: transform .2s, border-color .2s, box-shadow .2s; }
 .car-card:hover { transform: translateY(-4px); border-color: #56515a; box-shadow: 0 15px 34px rgba(0,0,0,.25); }
 .car-card__img { position: relative; height: 170px; background: #08080b; overflow: hidden; }
@@ -456,7 +457,7 @@ img { display: block; max-width: 100%; }
   .favorite-row__actions { flex-direction: column; }
 }
 
-  </style>
+</style>
 </head>
 <body>
   <header class="header">
@@ -510,7 +511,7 @@ img { display: block; max-width: 100%; }
         </div>
         <div class="hero__visual" aria-hidden="true">
           <div class="hero__image-glow"></div>
-          <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=1400&q=85" alt="" onerror="this.style.display='none'">
+          <img src="https://yeuvohai.com/storage/app/uploads/public/61b/571/56d/61b57156d5f57644266687.jpg" alt="Toyota Camry 2021" onerror="this.style.display='none'">
           <div class="hero__visual-caption"><span>VROOM / 01</span><span>FIND YOUR DRIVE</span></div>
         </div>
       </div>
@@ -569,7 +570,7 @@ img { display: block; max-width: 100%; }
     <section class="section" id="catalog">
       <div class="container">
         <div class="section__head section__head--flex">
-          <div><span class="section-kicker">ПОДБОРКА VROOM VROOM</span><h2 class="section__title">Подходящие предложения</h2><p class="section__subtitle" id="catalog-summary">Подборка транспорта по вашим критериям</p></div>
+          <div><span class="section-kicker">ПОДБОРКА VROOM VROOM</span><h2 class="section__title">Подходящие предложения</h2><p class="section__subtitle" id="catalog-summary">Подборка транспорта по вашим критериям</p><p class="catalog-stock" id="catalog-stock" aria-live="polite"></p></div>
           <div class="catalog-tools">
             <label class="sort-label" for="sort-select">Сортировка</label>
             <select class="sort-select" id="sort-select"><option value="new">Сначала актуальные</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="year-desc">Сначала новее</option><option value="mileage-asc">Меньше пробег</option></select>
@@ -577,7 +578,7 @@ img { display: block; max-width: 100%; }
         </div>
         <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
         <div class="catalog-empty hidden" id="catalog-empty"><div class="empty-icon"><i class="fa-solid fa-car-side"></i></div><h3>По этим параметрам ничего не найдено</h3><p>Попробуйте изменить бюджет, пробег или город.</p><button class="btn btn--ghost" type="button" data-action="clear-filters">Сбросить фильтры</button></div>
-        <p class="catalog-disclaimer"><i class="fa-solid fa-circle-info"></i> Объявления и характеристики на сайте демонстрационные и используются для показа функций сервиса.</p>
+        <p class="catalog-disclaimer"><i class="fa-solid fa-circle-info"></i> Объявления и характеристики демонстрационные. Фотографии служат иллюстрациями типа транспорта и могут отличаться от конкретного автомобиля или мотоцикла.</p>
       </div>
     </section>
 
@@ -697,66 +698,135 @@ const STORE = {
   profile: 'vroom_v2_profile'
 };
 
-const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80';
+const FALLBACK_IMAGE = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20600%22%3E%3Crect%20width%3D%22900%22%20height%3D%22600%22%20fill%3D%22%23181820%22%2F%3E%3Cpath%20d%3D%22M180%20380h540l-42-94c-8-18-25-30-45-32l-72-9-66-70h-118l-70%2070-82%2010c-20%202-37%2014-45%2032z%22%20fill%3D%22%23f04850%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22305%22%20cy%3D%22400%22%20r%3D%2245%22%20fill%3D%22%230d0d11%22%20stroke%3D%22%23d9d9e0%22%20stroke-width%3D%2214%22%2F%3E%3Ccircle%20cx%3D%22605%22%20cy%3D%22400%22%20r%3D%2245%22%20fill%3D%22%230d0d11%22%20stroke%3D%22%23d9d9e0%22%20stroke-width%3D%2214%22%2F%3E%3Ctext%20x%3D%22450%22%20y%3D%22520%22%20font-family%3D%22Arial%22%20font-size%3D%2230%22%20text-anchor%3D%22middle%22%20fill%3D%22%23b8b8c2%22%3EVROOM%20VROOM%3C%2Ftext%3E%3C%2Fsvg%3E';
 
 const seedListings = [
   {
     id: 1, type: 'auto', title: 'Kia Rio', make: 'Kia', model: 'Rio', year: 2020, mileage: 62000,
     price: 1450000, engine: '1.6 л', city: 'Москва', body: 'Седан', transmission: 'Автомат', drive: 'Передний',
-    img: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=85',
+    img: 'https://www.kiamedia.com/image/low/15281/1/2?v=3',
     description: 'Городской автомобиль для ежедневных поездок. В демонстрационном объявлении указаны примерные характеристики и состояние.',
     status: 'active', views: 1240, owner: true, seller: 'Vroom Vroom — демо'
   },
   {
     id: 2, type: 'auto', title: 'Škoda Octavia', make: 'Skoda', model: 'Octavia', year: 2019, mileage: 78000,
     price: 1890000, engine: '1.4 л', city: 'Москва', body: 'Лифтбек', transmission: 'Робот', drive: 'Передний',
-    img: 'https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=900&q=85',
+    img: 'https://static.auto.co.il/media/fmfhp4t1/1635678-skoda-octavia-2019-04.jpg?format=webp&width=1088',
     description: 'Практичный автомобиль с вместительным багажником. Объявление демонстрационное, данные не являются предложением о продаже.',
     status: 'moderation', views: 0, owner: true, seller: 'Vroom Vroom — демо'
   },
   {
     id: 3, type: 'auto', title: 'Hyundai Solaris', make: 'Hyundai', model: 'Solaris', year: 2018, mileage: 85000,
     price: 1320000, engine: '1.6 л', city: 'Санкт-Петербург', body: 'Седан', transmission: 'Автомат', drive: 'Передний',
-    img: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=900&q=85',
+    img: 'https://avatars.mds.yandex.net/get-autoru-vos/11562668/eb77004a6cc6c7471ba34bac26539e19/1200x900',
     description: 'Компактный автомобиль для города. Все параметры приведены для демонстрации фильтров каталога.',
     status: 'active', views: 932, owner: false, seller: 'Частный продавец'
   },
   {
     id: 4, type: 'auto', title: 'Toyota Camry', make: 'Toyota', model: 'Camry', year: 2021, mileage: 42000,
     price: 2850000, engine: '2.5 л', city: 'Казань', body: 'Седан', transmission: 'Автомат', drive: 'Передний',
-    img: 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=85',
+    img: 'https://yeuvohai.com/storage/app/uploads/public/61b/571/56d/61b57156d5f57644266687.jpg',
     description: 'Комфортный седан для поездок по городу и трассе. Демонстрационные данные.',
     status: 'active', views: 1570, owner: false, seller: 'Автосалон — демо'
   },
   {
     id: 5, type: 'moto', title: 'Yamaha YZF-R3', make: 'Yamaha', model: 'YZF-R3', year: 2021, mileage: 9000,
     price: 590000, engine: '321 см³', city: 'Москва', body: 'Спорт', transmission: 'Механика', drive: 'Цепь',
-    img: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=85',
+    img: 'https://conteudo.imguol.com.br/c/colunas/25/2020/07/31/yamaha-r3-2021-azul-1596228271424_v2_750x421.jpg',
     description: 'Лёгкий спортивный мотоцикл. Информация об истории и состоянии должна быть подтверждена отдельно.',
     status: 'active', views: 860, owner: true, seller: 'Vroom Vroom — демо'
   },
   {
     id: 6, type: 'moto', title: 'Kawasaki Ninja 400', make: 'Kawasaki', model: 'Ninja 400', year: 2022, mileage: 6000,
     price: 670000, engine: '399 см³', city: 'Санкт-Петербург', body: 'Спорт', transmission: 'Механика', drive: 'Цепь',
-    img: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=85',
+    img: 'https://images.medialinksonline.com/imagestream/19142/8512946.jpg',
     description: 'Спортивный мотоцикл для демонстрации каталога. Перед покупкой рекомендуется осмотр специалистом.',
     status: 'active', views: 714, owner: false, seller: 'Частный продавец'
   },
   {
     id: 7, type: 'moto', title: 'Honda CB650R', make: 'Honda', model: 'CB650R', year: 2020, mileage: 18000,
     price: 890000, engine: '649 см³', city: 'Москва', body: 'Нейкед', transmission: 'Механика', drive: 'Цепь',
-    img: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=85',
+    img: 'https://s1.paultan.org/image/2020/01/2020-Honda-CB650R-Malaysia-4.jpg',
     description: 'Мотоцикл среднего класса. Характеристики и цена приведены как пример работы сайта.',
     status: 'active', views: 641, owner: false, seller: 'Мотосалон — демо'
   },
   {
     id: 8, type: 'auto', title: 'Hyundai Creta', make: 'Hyundai', model: 'Creta', year: 2021, mileage: 45000,
     price: 1950000, engine: '2.0 л', city: 'Казань', body: 'Кроссовер', transmission: 'Автомат', drive: 'Полный',
-    img: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85',
+    img: 'https://thanhnienviet.mediacdn.vn/zoom/700_438/uploads/2021_06/hyundai-creta-2021-nga-1-2554.jpg',
     description: 'Компактный кроссовер. Объявление сохранено как черновик продавца.',
     status: 'draft', views: 0, owner: true, seller: 'Vroom Vroom — демо'
   }
 ];
+
+// Дополнительные демонстрационные объявления каталога. Для каждой модели выбрано отдельное фото соответствующего автомобиля.
+const additionalSeedListings = [
+  {
+    id: 1001, type: 'auto', title: 'Volkswagen Polo', make: 'Volkswagen', model: 'Polo', year: 2021, mileage: 39000,
+    price: 1390000, engine: '1.6 л', city: 'Москва', body: 'Хэтчбек', transmission: 'Автомат', drive: 'Передний',
+    img: 'https://img.cdn.dragon2000.net/C3045/U1793/IMG_1915-large.jpg',
+    description: 'Компактный городской автомобиль с удобными габаритами. Демонстрационные данные.',
+    status: 'active', views: 528, owner: false, seller: 'Частный продавец'
+  },
+  {
+    id: 1002, type: 'auto', title: 'Mazda 6', make: 'Mazda', model: '6', year: 2019, mileage: 73000,
+    price: 2050000, engine: '2.0 л', city: 'Санкт-Петербург', body: 'Седан', transmission: 'Автомат', drive: 'Передний',
+    img: 'https://annuelauto.ca/wp-content/uploads/2022/02/img_0092mod.jpg',
+    description: 'Седан среднего класса для городских и загородных поездок. Демонстрационные данные.',
+    status: 'active', views: 684, owner: false, seller: 'Автосалон — демо'
+  },
+  {
+    id: 1003, type: 'auto', title: 'Nissan Qashqai', make: 'Nissan', model: 'Qashqai', year: 2020, mileage: 54000,
+    price: 1780000, engine: '2.0 л', city: 'Екатеринбург', body: 'Кроссовер', transmission: 'Вариатор', drive: 'Передний',
+    img: 'https://img.cdn.dragon2000.net/C2306/U108239/IMG_138336-large.jpg',
+    description: 'Практичный кроссовер для повседневных поездок. Демонстрационные данные.',
+    status: 'active', views: 792, owner: false, seller: 'Частный продавец'
+  },
+  {
+    id: 1004, type: 'auto', title: 'Hyundai Tucson', make: 'Hyundai', model: 'Tucson', year: 2021, mileage: 46000,
+    price: 2490000, engine: '2.0 л', city: 'Москва', body: 'Кроссовер', transmission: 'Автомат', drive: 'Полный',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/7/75/2021_Hyundai_Tucson_Ultimate_T-GDi_MHEV_1.6.jpg',
+    description: 'Универсальный кроссовер. Демонстрационные данные объявления.',
+    status: 'active', views: 1032, owner: false, seller: 'Автосалон — демо'
+  },
+  {
+    id: 1005, type: 'auto', title: 'BMW 3 Series', make: 'BMW', model: '3 Series', year: 2018, mileage: 82000,
+    price: 2390000, engine: '2.0 л', city: 'Казань', body: 'Седан', transmission: 'Автомат', drive: 'Задний',
+    img: 'https://media.ed.edmunds-media.com/bmw/3-series/2018/oem/2018_bmw_3-series_sedan_340i_fq_oem_2_1600.jpg',
+    description: 'Премиальный седан с задним приводом. Демонстрационные данные.',
+    status: 'active', views: 941, owner: false, seller: 'Частный продавец'
+  },
+  {
+    id: 1006, type: 'auto', title: 'Porsche 911', make: 'Porsche', model: '911', year: 2017, mileage: 42000,
+    price: 7850000, engine: '3.0 л', city: 'Москва', body: 'Купе', transmission: 'Робот', drive: 'Задний',
+    img: 'https://platform.cstatic-images.com/in/v2/stock_photos/e7c355cb-e39a-48f6-9ba1-b6cb77e880d6/7fa1343a-8f60-443d-b3fb-9d8fae1df846.png',
+    description: 'Спортивное купе в верхнем ценовом сегменте. Демонстрационные данные.',
+    status: 'active', views: 1482, owner: false, seller: 'Автосалон — демо'
+  },
+  {
+    id: 1007, type: 'auto', title: 'Kia Seltos', make: 'Kia', model: 'Seltos', year: 2022, mileage: 28000,
+    price: 2190000, engine: '2.0 л', city: 'Санкт-Петербург', body: 'Кроссовер', transmission: 'Вариатор', drive: 'Полный',
+    img: 'https://images.hgmsites.net/lrg/2022-kia-seltos-sx-dct-awd-angular-front-exterior-view_100829879_l.jpg',
+    description: 'Компактный кроссовер для города и поездок за город. Демонстрационные данные.',
+    status: 'active', views: 617, owner: false, seller: 'Частный продавец'
+  },
+  {
+    id: 1008, type: 'auto', title: 'Mercedes-Benz C-Class', make: 'Mercedes-Benz', model: 'C-Class', year: 2020, mileage: 51000,
+    price: 3250000, engine: '2.0 л', city: 'Москва', body: 'Седан', transmission: 'Автомат', drive: 'Задний',
+    img: 'https://dbz-images.dubizzle.com/images/2026/02/24/69a4c1aebc644d67a13ff17d018c475e-.jpeg?impolicy=dpv',
+    description: 'Комфортный седан бизнес-класса. Изображение носит иллюстративный характер.',
+    status: 'active', views: 856, owner: false, seller: 'Автосалон — демо'
+  },
+  {
+    id: 1012, type: 'auto', title: 'BMW 5 Series', make: 'BMW', model: '5 Series', year: 2019, mileage: 68000,
+    price: 2890000, engine: '2.0 л', city: 'Екатеринбург', body: 'Седан', transmission: 'Автомат', drive: 'Задний',
+    img: 'https://images.carexpert.com.au/crop/800/500/vehicles/source-g/1/6/16cbdf8d.jpg',
+    description: 'Комфортный бизнес-седан. Демонстрационные характеристики и пример карточки объявления.',
+    status: 'active', views: 886, owner: false, seller: 'Автосалон — демо'
+  }
+];
+
+seedListings.push(...additionalSeedListings);
 
 const seedInquiries = [
   { id: 101, kind: 'listing', listingId: 1, name: 'Анна', phone: '+7 (900) 000-00-01', email: 'anna@example.test', message: 'Можно посмотреть автомобиль и уточнить, какие документы подготовить?', status: 'new', createdAt: '2026-11-27T11:30:00' },
@@ -823,6 +893,45 @@ try {
   if (!localStorage.getItem(STORE.profile)) writeStore(STORE.profile, state.profile);
 } catch (error) {
   console.warn('Хранилище браузера недоступно: изменения будут временными.', error);
+}
+
+// Обновляем фотографии встроенных объявлений при выпуске новой версии каталога.
+// Существующие пользовательские объявления, избранное и заявки не затрагиваются.
+try {
+  const photoVersionKey = 'vroom_v2_photo_refresh_version';
+  if (localStorage.getItem(photoVersionKey) !== '1') {
+    const photoById = new Map(seedListings.map(item => [Number(item.id), item.img]));
+    let changed = false;
+    state.listings = state.listings.map(item => {
+      const currentPhoto = photoById.get(Number(item.id));
+      if (currentPhoto && item.img !== currentPhoto) {
+        changed = true;
+        return { ...item, img: currentPhoto };
+      }
+      return item;
+    });
+    if (changed) writeStore(STORE.listings, state.listings);
+    localStorage.setItem(photoVersionKey, '1');
+  }
+} catch (error) {
+  console.warn('Не удалось обновить фотографии каталога.', error);
+}
+
+// Однократно добавляем новые демо-объявления в уже существующий каталог,
+// не затрагивая пользовательские объявления и ранее сохранённые избранные.
+try {
+  const catalogVersionKey = 'vroom_v2_catalog_seed_version';
+  if (localStorage.getItem(catalogVersionKey) !== '2') {
+    const existingIds = new Set(state.listings.map(item => Number(item.id)));
+    const additions = additionalSeedListings.filter(item => !existingIds.has(Number(item.id)));
+    if (additions.length) {
+      state.listings.push(...cloneValue(additions));
+      writeStore(STORE.listings, state.listings);
+    }
+    localStorage.setItem(catalogVersionKey, '2');
+  }
+} catch (error) {
+  console.warn('Не удалось обновить демонстрационный каталог.', error);
 }
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -906,6 +1015,10 @@ function renderCatalog() {
   $('#catalog-empty').classList.toggle('hidden', items.length > 0);
   grid.classList.toggle('hidden', items.length === 0);
   $('#catalog-summary').textContent = `${items.length} ${plural(items.length, ['предложение', 'предложения', 'предложений'])} · ${state.type === 'auto' ? 'автомобили' : 'мотоциклы'}`;
+  const activeAutos = state.listings.filter(item => item.status === 'active' && item.type === 'auto').length;
+  const activeMotos = state.listings.filter(item => item.status === 'active' && item.type === 'moto').length;
+  const stock = $('#catalog-stock');
+  if (stock) stock.textContent = `В каталоге: ${activeAutos} ${plural(activeAutos, ['автомобиль', 'автомобиля', 'автомобилей'])} и ${activeMotos} ${plural(activeMotos, ['мотоцикл', 'мотоцикла', 'мотоциклов'])}`;
   updateFavoritesCount();
 }
 
@@ -1399,6 +1512,6 @@ function init() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
 
-  </script>
+</script>
 </body>
 </html>
