@@ -1,1 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0d11">
+  <meta name="description" content="Vroom Vroom — подбор автомобилей и мотоциклов, проверка истории и помощь при покупке.">
+  <title>Vroom Vroom — подбор транспорта</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top" data-action="home" aria-label="Vroom Vroom — на главную">
+        <span>Vroom Vroom</span><span class="logo__slash">//</span>
+      </a>
+      <button class="mobile-menu-btn" type="button" data-action="mobile-menu" aria-label="Открыть меню"><i class="fa-solid fa-bars"></i></button>
+      <nav class="nav client-nav" id="nav-client" aria-label="Главная навигация">
+        <a class="nav__link" href="#catalog">Автомобили</a>
+        <a class="nav__link" href="#catalog" data-nav-type="moto">Мотоциклы</a>
+        <a class="nav__link" href="#services">Услуги</a>
+      </nav>
+      <nav class="nav seller-nav hidden" id="nav-seller" aria-label="Навигация продавца">
+        <span class="nav__link nav__link--current">Кабинет продавца</span>
+        <span class="badge badge--outline">Демо-режим</span>
+      </nav>
+      <div class="header__actions">
+        <span class="location-label"><i class="fa-solid fa-location-dot"></i> Москва</span>
+        <button class="header__icon-btn" type="button" data-action="favorites" aria-label="Избранное">
+          <i class="fa-regular fa-heart"></i><span>Избранное</span><b class="counter" id="favorites-count">0</b>
+        </button>
+        <div class="role-switcher" aria-label="Переключение интерфейса">
+          <button class="btn btn--small btn--primary" id="btn-role-client" type="button" data-action="set-view" data-view="client">Клиент</button>
+          <button class="btn btn--small btn--ghost" id="btn-role-seller" type="button" data-action="set-view" data-view="seller">Продавец</button>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-nav hidden" id="mobile-nav">
+      <a href="#catalog">Каталог</a><a href="#services">Услуги</a>
+      <button type="button" data-action="favorites">Избранное</button>
+    </div>
+  </header>
 
+  <main id="view-client">
+    <section class="hero" id="top">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <span class="eyebrow"><span class="eyebrow__dot"></span> Подбор и сопровождение покупки</span>
+          <h1 class="hero__title">Твоя дорога.<br><span>Твой Vroom Vroom.</span></h1>
+          <p class="hero__text">Автомобили и мотоциклы по твоим критериям. Помогаем проверить историю, документы и подготовиться к сделке.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--large" href="#catalog">Подобрать транспорт <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn btn--ghost btn--large" href="#services">Услуги проверки</a>
+          </div>
+          <div class="hero__tags" aria-label="Популярные сценарии">
+            <button type="button" class="tag-btn active" data-action="preset" data-preset="first">Первая машина</button>
+            <button type="button" class="tag-btn" data-action="preset" data-preset="sport">Для мотоспорта</button>
+            <button type="button" class="tag-btn" data-action="preset" data-preset="fleet">Для автопарка</button>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__image-glow"></div>
+          <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=1400&q=85" alt="" onerror="this.style.display='none'">
+          <div class="hero__visual-caption"><span>VROOM / 01</span><span>FIND YOUR DRIVE</span></div>
+        </div>
+      </div>
+      <div class="hero__bottom-line"></div>
+    </section>
+
+    <section class="container search-wrap" aria-label="Поиск транспорта">
+      <div class="search-panel">
+        <div class="search-panel__top">
+          <div>
+            <span class="section-kicker">НАЙДИ СВОЙ ВАРИАНТ</span>
+            <h2>Поиск транспорта</h2>
+          </div>
+          <span class="demo-chip"><i class="fa-solid fa-wand-magic-sparkles"></i> Подбор по критериям</span>
+        </div>
+        <div class="search-tabs" role="tablist" aria-label="Тип транспорта">
+          <button class="search-tab active" type="button" role="tab" aria-selected="true" data-action="search-type" data-type="auto"><i class="fa-solid fa-car-side"></i> Автомобили</button>
+          <button class="search-tab" type="button" role="tab" aria-selected="false" data-action="search-type" data-type="moto"><i class="fa-solid fa-motorcycle"></i> Мотоциклы</button>
+        </div>
+        <form id="search-form" class="search-form">
+          <div class="field">
+            <label for="filter-make">Марка</label>
+            <select id="filter-make" name="make"><option value="">Все марки</option></select>
+          </div>
+          <div class="field">
+            <label for="filter-budget">Бюджет до</label>
+            <select id="filter-budget" name="budget">
+              <option value="">Без ограничения</option><option value="500000">500 000 ₽</option><option value="1000000">1 000 000 ₽</option><option value="1500000">1 500 000 ₽</option><option value="2000000">2 000 000 ₽</option><option value="3000000">3 000 000 ₽</option><option value="5000000">5 000 000 ₽</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-mileage">Пробег до</label>
+            <select id="filter-mileage" name="mileage">
+              <option value="">Любой пробег</option><option value="10000">10 000 км</option><option value="30000">30 000 км</option><option value="50000">50 000 км</option><option value="100000">100 000 км</option><option value="150000">150 000 км</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-city">Город</label>
+            <select id="filter-city" name="city"><option value="">Все города</option><option>Москва</option><option>Санкт-Петербург</option><option>Казань</option><option>Екатеринбург</option></select>
+          </div>
+          <button class="btn btn--primary search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Найти</button>
+        </form>
+        <div class="search-panel__bottom">
+          <button class="text-action" type="button" data-action="toggle-advanced"><i class="fa-solid fa-sliders"></i> Все фильтры <i class="fa-solid fa-chevron-down" id="advanced-chevron"></i></button>
+          <span class="search-note"><i class="fa-regular fa-circle-check"></i> Базовый поиск бесплатный</span>
+        </div>
+        <div class="advanced-filters hidden" id="advanced-filters">
+          <div class="field field--wide"><label for="filter-query">Ключевые слова</label><input id="filter-query" name="query" form="search-form" type="search" placeholder="Например, автомат, полный привод..."></div>
+          <div class="field"><label for="filter-year">Год от</label><select id="filter-year" name="year" form="search-form"><option value="">Любой</option><option value="2015">2015</option><option value="2017">2017</option><option value="2019">2019</option><option value="2021">2021</option><option value="2023">2023</option></select></div>
+          <div class="field"><label for="filter-engine">Объём двигателя</label><select id="filter-engine" name="engine" form="search-form"><option value="">Любой</option><option value="1.6">До 1.6 л / 400 см³</option><option value="2.0">До 2.0 л / 650 см³</option><option value="3.0">До 3.0 л</option></select></div>
+          <button class="btn btn--ghost clear-btn" type="button" data-action="clear-filters">Сбросить фильтры</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section__head section__head--flex">
+          <div><span class="section-kicker">ПОДБОРКА VROOM VROOM</span><h2 class="section__title">Подходящие предложения</h2><p class="section__subtitle" id="catalog-summary">Подборка транспорта по вашим критериям</p></div>
+          <div class="catalog-tools">
+            <label class="sort-label" for="sort-select">Сортировка</label>
+            <select class="sort-select" id="sort-select"><option value="new">Сначала актуальные</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="year-desc">Сначала новее</option><option value="mileage-asc">Меньше пробег</option></select>
+          </div>
+        </div>
+        <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
+        <div class="catalog-empty hidden" id="catalog-empty"><div class="empty-icon"><i class="fa-solid fa-car-side"></i></div><h3>По этим параметрам ничего не найдено</h3><p>Попробуйте изменить бюджет, пробег или город.</p><button class="btn btn--ghost" type="button" data-action="clear-filters">Сбросить фильтры</button></div>
+        <p class="catalog-disclaimer"><i class="fa-solid fa-circle-info"></i> Объявления и характеристики на сайте демонстрационные и используются для показа функций сервиса.</p>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section__head"><span class="section-kicker">ПОМОЩЬ НА КАЖДОМ ЭТАПЕ</span><h2 class="section__title">Не только поиск — сопровождение покупки</h2><p class="section__subtitle">Проверка истории и поддержка с документами помогают принять более взвешенное решение.</p></div>
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-card__icon"><i class="fa-solid fa-file-shield"></i></div><div class="service-card__content"><span class="service-number">УСЛУГА / 01</span><h3>Проверка истории</h3><p>Запрос проверки по VIN или номеру кузова. Итоговый состав и стоимость уточняются перед оформлением.</p><button class="btn btn--ghost" type="button" data-action="service" data-service="history">Запросить проверку <i class="fa-solid fa-arrow-right"></i></button></div>
+          </article>
+          <article class="service-card service-card--accent">
+            <div class="service-card__icon"><i class="fa-solid fa-file-signature"></i></div><div class="service-card__content"><span class="service-number">УСЛУГА / 02</span><h3>Помощь с документами</h3><p>Помощь с оформлением и подготовкой к сделке. Стоимость услуги в исходном проекте — от 2 250 ₽.</p><button class="btn btn--primary" type="button" data-action="service" data-service="documents">Оставить заявку <i class="fa-solid fa-arrow-right"></i></button></div>
+          </article>
+          <article class="service-card">
+            <div class="service-card__icon"><i class="fa-solid fa-scale-balanced"></i></div><div class="service-card__content"><span class="service-number">УСЛУГА / 03</span><h3>Юридическая поддержка</h3><p>Помощь с вопросами по документам и сопровождением сделки.</p><button class="btn btn--ghost" type="button" data-action="service" data-service="legal">Обсудить задачу <i class="fa-solid fa-arrow-right"></i></button></div>
+          </article>
+          <article class="service-card">
+            <div class="service-card__icon"><i class="fa-solid fa-headset"></i></div><div class="service-card__content"><span class="service-number">УСЛУГА / 04</span><h3>Поддержка при выборе</h3><p>Поможем сформулировать критерии и разобраться с предложениями.</p><button class="btn btn--ghost" type="button" data-action="service" data-service="consultation">Получить консультацию <i class="fa-solid fa-arrow-right"></i></button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how-section">
+      <div class="container">
+        <div class="section__head"><span class="section-kicker">ПРОСТОЙ ПУТЬ К ПОКУПКЕ</span><h2 class="section__title">Четыре шага до сделки</h2></div>
+        <div class="steps-grid">
+          <div class="step-card"><span>01</span><i class="fa-solid fa-sliders"></i><h3>Критерии</h3><p>Укажите бюджет, тип транспорта, пробег и город.</p></div>
+          <div class="step-card"><span>02</span><i class="fa-solid fa-magnifying-glass"></i><h3>Подбор</h3><p>Сравните предложения и сохраните понравившиеся.</p></div>
+          <div class="step-card"><span>03</span><i class="fa-solid fa-shield-halved"></i><h3>Проверка</h3><p>Запросите проверку истории и помощь с документами.</p></div>
+          <div class="step-card"><span>04</span><i class="fa-solid fa-key"></i><h3>Сделка</h3><p>Получите поддержку на этапе оформления покупки.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="support-strip"><div class="container support-strip__inner"><div><i class="fa-regular fa-clock"></i><span>Поддержка: будни 10:00–18:00 МСК</span></div><div><i class="fa-solid fa-inbox"></i><span>Заявки принимаются круглосуточно</span></div><button type="button" class="text-action text-action--light" data-action="service" data-service="consultation">Связаться с нами <i class="fa-solid fa-arrow-right"></i></button></div></section>
+  </main>
+
+  <main id="view-seller" class="hidden">
+    <div class="container dashboard-layout">
+      <aside class="sidebar" id="seller-sidebar">
+        <div class="sidebar__label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+        <button class="sidebar__link active" type="button" data-action="seller-section" data-section="overview"><i class="fa-solid fa-house"></i> Обзор</button>
+        <button class="sidebar__link" type="button" data-action="seller-section" data-section="listings"><i class="fa-solid fa-car"></i> Мои объявления <span class="sidebar-count" id="sidebar-listings-count">0</span></button>
+        <button class="sidebar__link" type="button" data-action="seller-section" data-section="inquiries"><i class="fa-regular fa-comments"></i> Обращения <span class="sidebar-count" id="sidebar-inquiries-count">0</span></button>
+        <button class="sidebar__link" type="button" data-action="seller-section" data-section="promotion"><i class="fa-solid fa-bullhorn"></i> Продвижение</button>
+        <button class="sidebar__link" type="button" data-action="seller-section" data-section="payments"><i class="fa-solid fa-wallet"></i> Платежи</button>
+        <button class="sidebar__link" type="button" data-action="seller-section" data-section="profile"><i class="fa-regular fa-user"></i> Профиль</button>
+        <div class="sidebar__support"><i class="fa-solid fa-headset"></i><div><strong>Поддержка</strong><span>Будни 10:00–18:00 МСК</span></div></div>
+        <div class="sidebar__demo-note"><i class="fa-solid fa-circle-info"></i> Демо-кабинет: данные хранятся в этом браузере.</div>
+      </aside>
+
+      <div class="dashboard-content">
+        <section class="seller-section" id="seller-overview">
+          <div class="dashboard-header"><div><span class="section-kicker">КАБИНЕТ ПРОДАВЦА</span><h1 class="dashboard-title">Ваши объявления — под контролем</h1><p class="dashboard-subtitle">Управляйте публикациями и общайтесь с покупателями.</p></div><button class="btn btn--primary" type="button" data-action="add-listing"><i class="fa-solid fa-plus"></i> Добавить объявление</button></div>
+          <div class="dashboard-stats">
+            <div class="dash-stat"><span class="dash-stat__label"><i class="fa-solid fa-car"></i> Активные объявления</span><strong class="dash-stat__value" id="stat-active">0</strong><span class="dash-stat__hint">Опубликованы</span></div>
+            <div class="dash-stat"><span class="dash-stat__label"><i class="fa-regular fa-clock"></i> На модерации</span><strong class="dash-stat__value" id="stat-pending">0</strong><span class="dash-stat__hint">Ожидают проверки</span></div>
+            <div class="dash-stat"><span class="dash-stat__label"><i class="fa-regular fa-comment-dots"></i> Новые обращения</span><strong class="dash-stat__value" id="stat-inquiries">0</strong><span class="dash-stat__hint">От покупателей</span></div>
+          </div>
+          <div class="dashboard-grid">
+            <div class="dash-panel"><div class="panel-header"><div><h2>Последние объявления</h2><p>Краткая сводка по публикациям</p></div><button class="text-action" type="button" data-action="seller-section" data-section="listings">Все объявления <i class="fa-solid fa-arrow-right"></i></button></div><div class="table-responsive"><table class="dash-table"><thead><tr><th>Объявление</th><th>Статус</th><th>Просмотры</th><th></th></tr></thead><tbody id="overview-listings"></tbody></table></div></div>
+            <div class="dash-side"><div class="promo-card"><span class="promo-eyebrow">БОЛЬШЕ ВНИМАНИЯ</span><h3>Продвижение объявления</h3><p class="promo-price">от 1 000 ₽</p><p class="promo-desc">Оставьте заявку на продвижение и уточните состав услуги до оплаты.</p><button class="btn btn--primary btn--full" type="button" data-action="seller-section" data-section="promotion">Выбрать объявление</button><span class="promo-note">Заявка не означает списание средств</span></div><div class="dash-panel mini-inquiries"><div class="panel-header"><h2>Новые обращения</h2><span class="badge badge--warning" id="new-inquiries-badge">0 новых</span></div><div class="message-list" id="overview-inquiries"></div><button class="btn btn--ghost btn--full" type="button" data-action="seller-section" data-section="inquiries">Открыть обращения</button></div></div>
+          </div>
+          <div class="checklist-panel"><div><h3>Готово к публикации?</h3><p>Перед отправкой проверьте основные данные.</p></div><div class="checklist-items"><span><i class="fa-regular fa-circle-check"></i> Характеристики</span><span><i class="fa-regular fa-circle-check"></i> Фотографии</span><span><i class="fa-regular fa-circle-check"></i> Документы</span></div></div>
+        </section>
+
+        <section class="seller-section hidden" id="seller-listings">
+          <div class="dashboard-header"><div><span class="section-kicker">УПРАВЛЕНИЕ ПУБЛИКАЦИЯМИ</span><h1 class="dashboard-title">Мои объявления</h1><p class="dashboard-subtitle">Создавайте, редактируйте и обновляйте свои предложения.</p></div><button class="btn btn--primary" type="button" data-action="add-listing"><i class="fa-solid fa-plus"></i> Добавить объявление</button></div>
+          <div class="dash-panel"><div class="panel-header panel-header--wrap"><div><h2>Список публикаций</h2><p id="listing-total-label">Все объявления</p></div><div class="panel-tabs" id="listing-tabs"><button class="active" type="button" data-action="listing-filter" data-filter="all">Все</button><button type="button" data-action="listing-filter" data-filter="active">Активные</button><button type="button" data-action="listing-filter" data-filter="moderation">На модерации</button><button type="button" data-action="listing-filter" data-filter="draft">Черновики</button></div></div><div class="table-responsive"><table class="dash-table dash-table--listings"><thead><tr><th>Объявление</th><th>Статус</th><th>Просмотры</th><th>Обращения</th><th>Действия</th></tr></thead><tbody id="seller-listings-table"></tbody></table></div><div class="table-empty hidden" id="seller-listings-empty">В этой категории пока нет объявлений.</div></div>
+        </section>
+
+        <section class="seller-section hidden" id="seller-inquiries">
+          <div class="dashboard-header"><div><span class="section-kicker">ОБРАТНАЯ СВЯЗЬ</span><h1 class="dashboard-title">Обращения покупателей</h1><p class="dashboard-subtitle">Вопросы по объявлениям и заявки на услуги.</p></div><span class="badge badge--outline" id="inquiry-total-label">0 обращений</span></div>
+          <div class="inquiries-grid" id="all-inquiries"></div>
+          <div class="table-empty hidden" id="inquiries-empty">Пока нет обращений. Они появятся здесь после отправки формы покупателем.</div>
+        </section>
+
+        <section class="seller-section hidden" id="seller-promotion">
+          <div class="dashboard-header"><div><span class="section-kicker">ПРОДВИЖЕНИЕ</span><h1 class="dashboard-title">Расскажите о своём предложении</h1><p class="dashboard-subtitle">Выберите объявление — команда уточнит доступные варианты и стоимость.</p></div></div>
+          <div class="promo-workspace"><div class="dash-panel promo-form-panel"><div class="panel-header"><h2>Заявка на продвижение</h2></div><form id="promotion-form" class="form-layout"><div class="field field--full"><label for="promo-listing">Объявление</label><select id="promo-listing" name="listingId" required></select></div><div class="field field--full"><label for="promo-goal">Цель продвижения</label><select id="promo-goal" name="goal" required><option value="more-views">Больше просмотров</option><option value="top">Выделить в каталоге</option><option value="consult">Подобрать вариант продвижения с менеджером</option></select></div><div class="field field--full"><label for="promo-comment">Комментарий</label><textarea id="promo-comment" name="comment" rows="3" placeholder="Когда удобно связаться и какие есть пожелания"></textarea></div><div class="form-footnote">Стоимость в исходной концепции — от 1 000 ₽. Точная стоимость подтверждается до оплаты.</div><button class="btn btn--primary" type="submit">Отправить заявку</button></form></div><div class="promo-info"><div class="promo-info__icon"><i class="fa-solid fa-chart-line"></i></div><h3>Продвижение без сюрпризов</h3><p>Сначала согласуем объявление, формат и цену. В этой демонстрационной версии заявка сохраняется в кабинете, списание денег не выполняется.</p><ul><li>Проверка выбранного объявления</li><li>Согласование формата продвижения</li><li>Подтверждение стоимости до оплаты</li></ul></div></div>
+        </section>
+
+        <section class="seller-section hidden" id="seller-payments">
+          <div class="dashboard-header"><div><span class="section-kicker">ФИНАНСЫ</span><h1 class="dashboard-title">Платежи и заявки</h1><p class="dashboard-subtitle">История созданных заявок на платные услуги.</p></div></div>
+          <div class="dash-panel"><div class="panel-header"><h2>История операций</h2><span class="badge badge--outline">Демо-данные</span></div><div class="table-responsive"><table class="dash-table"><thead><tr><th>Дата</th><th>Услуга</th><th>Объявление</th><th>Сумма</th><th>Статус</th></tr></thead><tbody id="payments-table"></tbody></table></div><div class="table-empty hidden" id="payments-empty">Здесь появятся заявки на продвижение. Реальная оплата не подключена.</div></div>
+        </section>
+
+        <section class="seller-section hidden" id="seller-profile">
+          <div class="dashboard-header"><div><span class="section-kicker">АККАУНТ</span><h1 class="dashboard-title">Профиль продавца</h1><p class="dashboard-subtitle">Контактные данные для связи с покупателями.</p></div></div>
+          <div class="dash-panel profile-panel"><div class="panel-header"><h2>Основная информация</h2></div><form id="profile-form" class="form-layout form-layout--profile"><div class="field"><label for="profile-name">Имя / компания</label><input id="profile-name" name="name" required maxlength="70"></div><div class="field"><label for="profile-phone">Телефон</label><input id="profile-phone" name="phone" type="tel" required maxlength="30"></div><div class="field"><label for="profile-email">Электронная почта</label><input id="profile-email" name="email" type="email" required maxlength="100"></div><div class="field"><label for="profile-city">Город</label><select id="profile-city" name="city"><option>Москва</option><option>Санкт-Петербург</option><option>Казань</option><option>Екатеринбург</option></select></div><div class="field field--full"><label for="profile-about">О продавце</label><textarea id="profile-about" name="about" rows="4" maxlength="400" placeholder="Коротко расскажите о себе или компании"></textarea></div><div class="field--full"><button class="btn btn--primary" type="submit">Сохранить профиль</button></div></form></div>
+          <p class="profile-note"><i class="fa-solid fa-lock"></i> Это демонстрационный профиль без регистрации и серверной авторизации. Не вводите реальные персональные данные.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="container footer__inner"><a class="logo" href="#top" data-action="home"><span>Vroom Vroom</span><span class="logo__slash">//</span></a><p>Подбор транспорта и помощь при покупке.</p><div class="footer__links"><a href="#catalog">Каталог</a><a href="#services">Услуги</a><button type="button" data-action="service" data-service="consultation">Поддержка</button></div><span class="footer__copy">© 2026 Vroom Vroom · Учебный демо-проект</span></div></footer>
+
+  <div class="modal" id="app-modal" aria-hidden="true">
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal__header"><div><span class="section-kicker" id="modal-kicker">VROOM VROOM</span><h2 id="modal-title">Заголовок</h2></div><button class="modal-close" type="button" data-action="close-modal" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal__body" id="modal-body"></div>
+    </div>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
